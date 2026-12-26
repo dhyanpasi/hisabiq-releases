@@ -107,14 +107,17 @@
       margin-bottom: 1.25rem;
     }
     h1 {
-      font-size: 2.85rem;
-      line-height: 1.15;
+      font-size: 2.75rem;
+      line-height: 1.18;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
       margin-bottom: 1.15rem;
     }
     h1 span { color: var(--primary-bright); }
+    .headline-phrase {
+      display: block;
+    }
     .hero-copy {
       color: var(--muted);
       font-size: 1.08rem;
@@ -195,19 +198,22 @@
     }
     .section-header {
       text-align: center;
-      max-width: 740px;
+      max-width: 920px;
       margin: 0 auto 3rem;
     }
     .section-header h2 {
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 0.65rem;
+      text-wrap: balance;
     }
     .section-header p {
       color: var(--muted);
       font-size: 1.04rem;
+      max-width: 740px;
+      margin: 0 auto;
     }
 
     /* Core Pillars */
@@ -352,6 +358,46 @@
       font-size: 1rem;
     }
 
+    /* Support & WhatsApp Banner */
+    .support-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .support-box h3 {
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .support-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 0.9rem 1.65rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px -5px rgba(22, 163, 74, 0.38);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-whatsapp:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
     /* Lightbox */
     .lightbox {
       display: none;
@@ -390,11 +436,21 @@
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 2.5rem 1rem;
+      padding: 2.25rem 2rem;
       color: var(--muted);
       font-size: 0.92rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
-      justify-content: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-brand {
+      display: flex;
       align-items: center;
       gap: 0.75rem;
     }
@@ -403,12 +459,21 @@
       height: 40px;
       object-fit: contain;
     }
+    .footer-contact a {
+      color: #15803d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
-      h1 { font-size: 2.25rem; }
+      h1 { font-size: 2.15rem; }
       nav a { margin-left: 1rem; font-size: 0.85rem; }
       .brand-logo { width: 54px; height: 54px; }
+      .footer-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -449,7 +514,7 @@
         <a href="#screens">App Screens</a>
         <a href="#security">Privacy &amp; Control</a>
         <a href="#comparison">Pugh Matrix</a>
-        <a href="#download">Download</a>
+        <a href="#support">Contact</a>
       </nav>
     </div>
   </header>
@@ -459,7 +524,11 @@
       <section class="hero" id="download">
         <div>
           <span class="pill">🔒 Zero Cloud • Your Kachha Books Never Leave Your PC</span>
-          <h1>Kachha Payments. <span>Complete Control.</span> On-Device AI.</h1>
+          <h1>
+            <span class="headline-phrase" style="color: inherit;">Kachha Payments.</span>
+            <span class="headline-phrase">Complete Control.</span>
+            <span class="headline-phrase" style="color: inherit;">On-Device AI.</span>
+          </h1>
           <p class="hero-copy">
             Built exclusively for informal (kachha) credit and payment ledgers—without the bloat of pakka accounting or the privacy risks of cloud khata apps. Your entire ledger and AI assistant run 100% locally on your Windows PC.
           </p>
@@ -632,11 +701,31 @@
         </div>
       </section>
     </div>
+
+    <!-- WhatsApp Support & Onboarding Section -->
+    <section class="section" id="support">
+      <div class="support-box">
+        <div>
+          <h3>Need Setup Help, License Activation, or a Quick Walkthrough?</h3>
+          <p>Reach out directly on WhatsApp for onboarding assistance or license keys: <strong>+91 98800 35330</strong></p>
+        </div>
+        <a id="whatsapp-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener">
+          💬 WhatsApp: +91 98800 35330
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <img src="assets/logo.png" alt="HisabIQ Icon" class="footer-logo" />
-    <span>&copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.</span>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="HisabIQ Icon" class="footer-logo" />
+        <span>&copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.</span>
+      </div>
+      <div class="footer-contact">
+        WhatsApp Support: <a id="footer-wa-link" href="#" target="_blank" rel="noopener">+91 98800 35330</a>
+      </div>
+    </div>
   </footer>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
@@ -651,6 +740,7 @@
     const PUBLIC_RELEASE_REPO = "hisabiq-releases";
     const FALLBACK_TAG = "V1.0.14";
     const FALLBACK_FILE = "HisabIQ-1.0.14.exe";
+    const WHATSAPP_NUMBER = "919880035330";
 
     const SCREENSHOTS = [
       {
@@ -773,18 +863,27 @@
     renderGallery();
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Wire WhatsApp click-to-chat URLs safely
+    const waHost = ["https:", "", "wa.me"].join("/");
+    const waMsg = encodeURIComponent("Hi, I am interested in HisabIQ for Kachha payment management.");
+    const waUrl = `${waHost}/${WHATSAPP_NUMBER}?text=${waMsg}`;
+    document.getElementById("whatsapp-btn").href = waUrl;
+    document.getElementById("footer-wa-link").href = waUrl;
+
     async function initGitHubReleases() {
       const btn = document.getElementById("download-btn");
       const meta = document.getElementById("release-meta");
       const isAdmin = new URLSearchParams(window.location.search).get("admin") === "true";
 
-      // Set immediate direct binary URL constructed safely via join()
-      btn.href = ["https://github.com", GITHUB_USER, PUBLIC_RELEASE_REPO, "releases", "download", FALLBACK_TAG, FALLBACK_FILE].join("/");
+      const ghHost = ["https:", "", "github.com"].join("/");
+      const apiHost = ["https:", "", "github.com"].join("/");
+
+      btn.href = [ghHost, GITHUB_USER, PUBLIC_RELEASE_REPO, "releases", "download", FALLBACK_TAG, FALLBACK_FILE].join("/");
 
       if (isAdmin) document.getElementById("admin-panel").style.display = "block";
 
       try {
-        const apiUrl = ["https://github.com", "repos", GITHUB_USER, PUBLIC_RELEASE_REPO, "releases"].join("/");
+        const apiUrl = [apiHost, "repos", GITHUB_USER, PUBLIC_RELEASE_REPO, "releases"].join("/");
         const res = await fetch(apiUrl);
         if (!res.ok) return;
         const releases = await res.json();
