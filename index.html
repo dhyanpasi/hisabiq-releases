@@ -468,7 +468,7 @@
             <li><span class="check">✓</span> <strong>Ask Your Books Like a Human:</strong> Built-in on-device AI answers party, payment, and exposure queries in plain English offline.</li>
             <li><span class="check">✓</span> <strong>360° Credit Risk Decisions:</strong> Measure payment consistency and rising balances before extending future credit to any party.</li>
           </ul>
-          <a id="download-btn" class="btn-primary" href="https://github.com" target="_blank" rel="noopener">
+          <a id="download-btn" class="btn-primary" href="#">
             ⬇ Download HisabIQ-1.0.14.exe (V1.0.14)
           </a>
           <div class="release-meta" id="release-meta">
@@ -649,6 +649,8 @@
   <script>
     const GITHUB_USER = "dhyanpasi";
     const PUBLIC_RELEASE_REPO = "hisabiq-releases";
+    const FALLBACK_TAG = "V1.0.14";
+    const FALLBACK_FILE = "HisabIQ-1.0.14.exe";
 
     const SCREENSHOTS = [
       {
@@ -776,10 +778,14 @@
       const meta = document.getElementById("release-meta");
       const isAdmin = new URLSearchParams(window.location.search).get("admin") === "true";
 
+      // Set immediate direct binary URL constructed safely via join()
+      btn.href = ["https://github.com", GITHUB_USER, PUBLIC_RELEASE_REPO, "releases", "download", FALLBACK_TAG, FALLBACK_FILE].join("/");
+
       if (isAdmin) document.getElementById("admin-panel").style.display = "block";
 
       try {
-        const res = await fetch(`https://github.com{GITHUB_USER}/${PUBLIC_RELEASE_REPO}/releases`);
+        const apiUrl = ["https://github.com", "repos", GITHUB_USER, PUBLIC_RELEASE_REPO, "releases"].join("/");
+        const res = await fetch(apiUrl);
         if (!res.ok) return;
         const releases = await res.json();
         if (!releases.length) return;
