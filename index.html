@@ -418,9 +418,9 @@
       </div>
 
       <div class="hero-frame">
-        <img src="assets/image_pVac8P.png" alt="HisabIQ Local AI Assistant answering kachha ledger questions offline" />
+        <img src="assets/Landing_Page.png" alt="HisabIQ Desktop Application Main Workspace" />
         <div class="frame-caption">
-          <span>On-Device AI Assistant (Zero Cloud Upload)</span>
+          <span>HisabIQ Desktop Workspace (100% Local)</span>
           <span>Click any screenshot below to inspect</span>
         </div>
       </div>
@@ -463,10 +463,10 @@
       </div>
 
       <div class="showcase-tabs">
-        <button class="tab-btn active" data-filter="all">All Screens (10)</button>
+        <button class="tab-btn active" data-filter="all">All Screens (14)</button>
         <button class="tab-btn" data-filter="ai">Local AI Assistant (6)</button>
         <button class="tab-btn" data-filter="credit">Credit Analysis (2)</button>
-        <button class="tab-btn" data-filter="ledger">Kachha Ledger &amp; FIFO (2)</button>
+        <button class="tab-btn" data-filter="ledger">Kachha Ledger &amp; Payments (6)</button>
       </div>
 
       <div class="gallery-grid" id="gallery-grid"></div>
@@ -585,66 +585,91 @@
     const GITHUB_USER = "dhyanpasi";
     const PUBLIC_RELEASE_REPO = "hisabiq-releases";
 
+    // Matched 1-to-1 with your exact filenames inside ./assets/
     const SCREENSHOTS = [
       {
-        file: "assets/image_pVac8P.png",
-        category: "ai",
-        title: "Instant Monthly Transaction Counts & Summaries",
-        desc: "Ask 'How many transactions were recorded this month?' and get verified answers directly from your local ledger."
+        file: "assets/Landing_Page.png",
+        category: "ledger",
+        title: "HisabIQ Home & Workspace Dashboard",
+        desc: "Quick access to Kachha entries, party ledgers, credit risk assessment, and your offline AI assistant."
       },
       {
-        file: "assets/image_cDBPxF.png",
+        file: "assets/Local_AI_1.png",
         category: "ai",
-        title: "Plain-English Kachha Entry & Due Lookup",
-        desc: "Retrieve every open, paid, and overdue entry for any party simply by typing their name."
+        title: "On-Device AI Assistant — Instant Ledger Queries",
+        desc: "Ask natural-language questions about your kachha books and get verified answers directly on your PC."
       },
       {
-        file: "assets/image_GrKoOW.png",
+        file: "assets/Local_AI_2.png",
+        category: "ai",
+        title: "Plain-English Party Entry & Due Lookup",
+        desc: "Retrieve every open, paid, and overdue kachha entry for any customer simply by typing their name."
+      },
+      {
+        file: "assets/Local_AI_3.png",
         category: "ai",
         title: "Conversational Payment & Reversal History",
-        desc: "Review bank transfers, credit additions, and reversed entries for a customer in one clean thread."
+        desc: "Review incoming payments, credit additions, and reversed entries for a party in one clean thread."
       },
       {
-        file: "assets/image_YjmOSL.png",
+        file: "assets/Local_AI_4.png",
         category: "ai",
-        title: "One-Click Receivables Check ('Who owes us the most?')",
-        desc: "Built-in quick prompts pinpoint your highest outstanding party balance in milliseconds."
+        title: "One-Click Receivables & Exposure Check",
+        desc: "Built-in smart prompts pinpoint your highest outstanding party balances in milliseconds."
       },
       {
-        file: "assets/image_7YHXDR.png",
+        file: "assets/Local_AI_5.png",
         category: "ai",
-        title: "Instant Directory Search Across 500+ Parties",
+        title: "Instant Directory Search Across Parties",
         desc: "Browse and verify hundreds of customer accounts directly inside the local AI workspace."
       },
       {
-        file: "assets/image_yK_KG5.png",
+        file: "assets/Local_AI_6.png",
         category: "ai",
         title: "Hardware-Aware Local AI Model Manager",
         desc: "Detects your PC's CPU cores, RAM, and graphics hardware to run the on-device AI model locally with zero internet required."
       },
       {
-        file: "assets/image_V_NANM.png",
+        file: "assets/Credit_Analysis_1.png",
         category: "credit",
         title: "360° Credit Risk & Payment Consistency Alerts",
         desc: "Highlights intermittent payment patterns, consecutive balance growth, and caution flags before extending new credit."
       },
       {
-        file: "assets/image_85SxD-.png",
+        file: "assets/Credit_Analysis_2.png",
         category: "credit",
         title: "Multi-Year Credit vs. Payment Trend Charts",
         desc: "Compare opening/closing balances, peak credit exposure, and monthly collections across years."
       },
       {
-        file: "assets/image_cBHlkr.png",
+        file: "assets/Ledger_Managment.png",
         category: "ledger",
-        title: "Consolidated Kachha Ledger Summary",
+        title: "Consolidated Kachha Ledger Management",
         desc: "Monitor total debits, total credits, and net party receivables across your entire business with one-click print export."
       },
       {
-        file: "assets/image_5vr9JS.png",
+        file: "assets/Add_Transaction.png",
         category: "ledger",
-        title: "FIFO Payment Allocation & Reversal Controls",
-        desc: "Record customer payments, auto-allocate via FIFO, track advances, and audit every reversal cleanly."
+        title: "Fast Continuous Kachha Transaction Entry",
+        desc: "Record kachha credits and debits rapidly with party autocomplete and instant balance updates."
+      },
+      {
+        file: "assets/Invoice_Generation.png",
+        category: "ledger",
+        title: "Itemized Kachha Slip & Entry Generation",
+        desc: "Create detailed item entries, track running party balances, and print clean summaries locally."
+      },
+      {
+        file: "assets/Payments_1.png",
+        category: "ledger",
+        title: "FIFO Payment Allocation & Settlement",
+        desc: "Record customer payments and automatically settle oldest pending entries first via FIFO."
+      },
+      {
+        file: "assets/Payments_2.png",
+        category: "ledger",
+        title: "Advance Tracking & Audit-Safe Reversals",
+        desc: "Track unallocated customer advances and audit every payment reversal with full history."
       }
     ];
 
