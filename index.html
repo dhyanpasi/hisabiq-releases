@@ -4,17 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HisabIQ — 100% Local Kachha Ledger, Credit Risk & On-Device AI</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
   <style>
     :root {
-      --bg: #090e1a;
-      --surface: #11192c;
-      --surface-alt: #18233c;
-      --primary: #2563eb;
-      --primary-bright: #3b82f6;
-      --accent: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --primary: #0f3d7a;
+      --primary-bright: #1d63b8;
+      --accent: #16a34a;
+      --accent-soft: #dcfce7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,32 +28,44 @@
       line-height: 1.65;
     }
 
+    /* Sticky Light Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 14, 26, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 1rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       font-weight: 800;
       font-size: 1.4rem;
       letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--primary);
     }
-    .brand span { color: var(--primary-bright); }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .brand span { color: var(--accent); }
     .brand-sub {
       display: block;
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
       margin-top: -3px;
     }
@@ -60,15 +74,20 @@
       text-decoration: none;
       margin-left: 1.6rem;
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: color 0.2s;
     }
-    nav a:hover { color: var(--text); }
+    nav a:hover { color: var(--primary-bright); }
 
+    /* Hero Section */
+    .hero-wrap {
+      background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 4.5rem 2rem 3.5rem;
+      padding: 4.5rem 2rem 4rem;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 3rem;
@@ -78,13 +97,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      padding: 0.35rem 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid #86efac;
+      color: #15803d;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 1.25rem;
     }
     h1 {
@@ -92,6 +111,7 @@
       line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.03em;
+      color: var(--text);
       margin-bottom: 1.15rem;
     }
     h1 span { color: var(--primary-bright); }
@@ -111,7 +131,7 @@
       align-items: flex-start;
       gap: 0.65rem;
       font-size: 0.95rem;
-      color: #e2e8f0;
+      color: #1e293b;
     }
     .check { color: var(--accent); font-weight: 800; }
     .btn-primary {
@@ -119,13 +139,13 @@
       align-items: center;
       gap: 0.65rem;
       background: var(--primary-bright);
-      color: #fff;
+      color: #ffffff;
       padding: 0.95rem 1.85rem;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       font-size: 1.02rem;
-      box-shadow: 0 12px 28px -6px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 10px 24px -6px rgba(29, 99, 184, 0.4);
       transition: transform 0.15s, background 0.2s;
     }
     .btn-primary:hover {
@@ -136,19 +156,22 @@
       margin-top: 0.85rem;
       font-size: 0.84rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
+    /* Hero Screenshot Frame */
     .hero-frame {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 0.65rem;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.14);
     }
     .hero-frame img {
       width: 100%;
       border-radius: 9px;
       display: block;
+      border: 1px solid #f1f5f9;
     }
     .frame-caption {
       padding: 0.65rem 0.5rem 0.2rem;
@@ -156,12 +179,19 @@
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      font-weight: 500;
     }
 
+    /* Sections */
     .section {
       max-width: 1200px;
       margin: 0 auto;
       padding: 4.5rem 2rem;
+    }
+    .section-tinted {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .section-header {
       text-align: center;
@@ -172,6 +202,7 @@
       font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--text);
       margin-bottom: 0.65rem;
     }
     .section-header p {
@@ -179,28 +210,31 @@
       font-size: 1.04rem;
     }
 
+    /* Core Pillars */
     .pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 1.5rem;
     }
     .pillar-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.75rem;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
     }
     .pillar-tag {
       font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #60a5fa;
+      color: var(--primary-bright);
       margin-bottom: 0.5rem;
       display: block;
     }
     .pillar-card h3 {
       font-size: 1.18rem;
+      color: var(--text);
       margin-bottom: 0.6rem;
     }
     .pillar-card p {
@@ -208,6 +242,7 @@
       font-size: 0.94rem;
     }
 
+    /* Interactive Screenshot Gallery */
     .showcase-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -216,7 +251,7 @@
       margin-bottom: 2rem;
     }
     .tab-btn {
-      background: var(--surface);
+      background: #ffffff;
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 0.6rem 1.15rem;
@@ -228,7 +263,7 @@
     }
     .tab-btn.active, .tab-btn:hover {
       background: var(--primary-bright);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary-bright);
     }
     .gallery-grid {
@@ -237,15 +272,17 @@
       gap: 1.5rem;
     }
     .shot-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      transition: transform 0.2s;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
     .shot-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(59, 130, 246, 0.45);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
     }
     .shot-card img {
       width: 100%;
@@ -256,21 +293,23 @@
       border-bottom: 1px solid var(--border);
     }
     .shot-body { padding: 1.15rem 1.25rem; }
-    .shot-body h4 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+    .shot-body h4 { font-size: 1.02rem; color: var(--text); margin-bottom: 0.35rem; }
     .shot-body p { font-size: 0.88rem; color: var(--muted); }
 
+    /* Privacy & Hardware Strip */
     .arch-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1.25rem;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 2rem;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
     }
     .arch-item h4 {
-      color: #34d399;
-      font-size: 0.92rem;
+      color: var(--primary-bright);
+      font-size: 0.96rem;
       margin-bottom: 0.35rem;
     }
     .arch-item p {
@@ -278,11 +317,13 @@
       color: var(--muted);
     }
 
+    /* Pugh Matrix */
     .table-wrap {
       overflow-x: auto;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
     }
     table {
       width: 100%;
@@ -296,26 +337,27 @@
       font-size: 0.92rem;
     }
     th:first-child, td:first-child { text-align: left; font-weight: 600; }
-    th { background: var(--surface-alt); color: #e2e8f0; font-weight: 700; }
+    th { background: var(--surface-alt); color: var(--text); font-weight: 700; }
     .col-hisabiq {
-      background: rgba(59, 130, 246, 0.12);
-      color: #93c5fd;
+      background: #eff6ff;
+      color: var(--primary);
       font-weight: 700;
     }
-    .score-pos { color: #34d399; font-weight: 700; }
-    .score-neg { color: #f87171; font-weight: 700; }
-    .score-neu { color: #94a3b8; }
+    .score-pos { color: #15803d; font-weight: 700; }
+    .score-neg { color: #dc2626; font-weight: 700; }
+    .score-neu { color: var(--muted); }
     .total-row td {
       background: var(--surface-alt);
       font-weight: 800;
       font-size: 1rem;
     }
 
+    /* Lightbox */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 17, 0.92);
+      background: rgba(15, 23, 42, 0.88);
       z-index: 100;
       padding: 2rem;
       place-items: center;
@@ -325,35 +367,47 @@
       max-width: 94vw;
       max-height: 86vh;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
     }
     .lightbox-caption {
-      color: #e2e8f0;
+      color: #f8fafc;
       margin-top: 0.75rem;
       font-size: 0.95rem;
     }
 
+    /* Private Admin Panel (?admin=true) */
     #admin-panel {
       display: none;
       max-width: 1200px;
       margin: 1.5rem auto 0;
-      background: #070b14;
-      border: 1px solid var(--primary-bright);
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
       border-radius: 12px;
       padding: 1.5rem 2rem;
     }
 
     footer {
+      background: var(--surface);
       border-top: 1px solid var(--border);
-      text-align: center;
       padding: 2.5rem 1rem;
       color: var(--muted);
       font-size: 0.88rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .footer-logo {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
     }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       h1 { font-size: 2.25rem; }
+      nav a { margin-left: 1rem; font-size: 0.85rem; }
     }
   </style>
 </head>
@@ -361,7 +415,7 @@
 
   <!-- Private Internal Download Counter (?admin=true) -->
   <section id="admin-panel">
-    <h3 style="color:#60a5fa; margin-bottom:0.4rem;">Internal GitHub Release Download Tracker</h3>
+    <h3 style="color:#0f3d7a; margin-bottom:0.4rem;">Internal GitHub Release Download Tracker</h3>
     <p style="color:var(--muted); font-size:0.86rem; margin-bottom:1rem;">Live download counts fetched from public release repository (dhyanpasi/hisabiq-releases).</p>
     <div class="table-wrap">
       <table style="min-width: 500px;">
@@ -382,10 +436,13 @@
 
   <header>
     <div class="nav-inner">
-      <div class="brand">
-        Hisab<span>IQ</span>
-        <span class="brand-sub">Kachha Ledger &amp; Local AI • 100% On-Device</span>
-      </div>
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="HisabIQ Logo" class="brand-logo" />
+        <div>
+          Hisab<span>IQ</span>
+          <span class="brand-sub">Kachha Ledger &amp; Local AI • 100% On-Device</span>
+        </div>
+      </a>
       <nav>
         <a href="#pillars">Why Local-First</a>
         <a href="#screens">App Screens</a>
@@ -397,34 +454,36 @@
   </header>
 
   <main>
-    <section class="hero" id="download">
-      <div>
-        <span class="pill">🔒 Zero Cloud • Your Kachha Books Never Leave Your PC</span>
-        <h1>Kachha Payments. <span>Complete Control.</span> On-Device AI.</h1>
-        <p class="hero-copy">
-          Built exclusively for informal (kachha) credit and payment ledgers—without the bloat of pakka accounting or the privacy risks of cloud khata apps. Your entire ledger and AI assistant run 100% locally on your Windows PC.
-        </p>
-        <ul class="punch-list">
-          <li><span class="check">✓</span> <strong>Absolute Data Locality:</strong> Stored directly on your machine—zero cloud sync, zero external servers.</li>
-          <li><span class="check">✓</span> <strong>Ask Your Books Like a Human:</strong> Built-in on-device AI answers party, payment, and exposure queries in plain English offline.</li>
-          <li><span class="check">✓</span> <strong>360° Credit Risk Decisions:</strong> Measure payment consistency and rising balances before extending future credit to any party.</li>
-        </ul>
-        <a id="download-btn" class="btn-primary" href="https://github.com" target="_blank" rel="noopener">
-          ⬇ Download HisabIQ for Windows
-        </a>
-        <div class="release-meta" id="release-meta">
-          Windows 10 / 11 (64-bit) • Self-Contained Desktop Installer
+    <div class="hero-wrap">
+      <section class="hero" id="download">
+        <div>
+          <span class="pill">🔒 Zero Cloud • Your Kachha Books Never Leave Your PC</span>
+          <h1>Kachha Payments. <span>Complete Control.</span> On-Device AI.</h1>
+          <p class="hero-copy">
+            Built exclusively for informal (kachha) credit and payment ledgers—without the bloat of pakka accounting or the privacy risks of cloud khata apps. Your entire ledger and AI assistant run 100% locally on your Windows PC.
+          </p>
+          <ul class="punch-list">
+            <li><span class="check">✓</span> <strong>Absolute Data Locality:</strong> Stored directly on your machine—zero cloud sync, zero external servers.</li>
+            <li><span class="check">✓</span> <strong>Ask Your Books Like a Human:</strong> Built-in on-device AI answers party, payment, and exposure queries in plain English offline.</li>
+            <li><span class="check">✓</span> <strong>360° Credit Risk Decisions:</strong> Measure payment consistency and rising balances before extending future credit to any party.</li>
+          </ul>
+          <a id="download-btn" class="btn-primary" href="https://github.com" target="_blank" rel="noopener">
+            ⬇ Download HisabIQ for Windows
+          </a>
+          <div class="release-meta" id="release-meta">
+            Windows 10 / 11 (64-bit) • Self-Contained Desktop Installer
+          </div>
         </div>
-      </div>
 
-      <div class="hero-frame">
-        <img src="assets/Landing_Page.png" alt="HisabIQ Desktop Application Main Workspace" />
-        <div class="frame-caption">
-          <span>HisabIQ Desktop Workspace (100% Local)</span>
-          <span>Click any screenshot below to inspect</span>
+        <div class="hero-frame">
+          <img src="assets/Landing_Page.png" alt="HisabIQ Desktop Application Main Workspace" />
+          <div class="frame-caption">
+            <span>HisabIQ Desktop Workspace (100% Local)</span>
+            <span>Click any screenshot below to inspect</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section" id="pillars">
       <div class="section-header">
@@ -456,21 +515,23 @@
       </div>
     </section>
 
-    <section class="section" id="screens">
-      <div class="section-header">
-        <h2>Inside the HisabIQ Desktop Workspace</h2>
-        <p>Real screenshots captured directly from the live application. Filter by module or click any screen to inspect full details.</p>
-      </div>
+    <div class="section-tinted">
+      <section class="section" id="screens">
+        <div class="section-header">
+          <h2>Inside the HisabIQ Desktop Workspace</h2>
+          <p>Real screenshots captured directly from the live application. Filter by module or click any screen to inspect full details.</p>
+        </div>
 
-      <div class="showcase-tabs">
-        <button class="tab-btn active" data-filter="all">All Screens (14)</button>
-        <button class="tab-btn" data-filter="ai">Local AI Assistant (6)</button>
-        <button class="tab-btn" data-filter="credit">Credit Analysis (2)</button>
-        <button class="tab-btn" data-filter="ledger">Kachha Ledger &amp; Payments (6)</button>
-      </div>
+        <div class="showcase-tabs">
+          <button class="tab-btn active" data-filter="all">All Screens (14)</button>
+          <button class="tab-btn" data-filter="ai">Local AI Assistant (6)</button>
+          <button class="tab-btn" data-filter="credit">Credit Analysis (2)</button>
+          <button class="tab-btn" data-filter="ledger">Kachha Ledger &amp; Payments (6)</button>
+        </div>
 
-      <div class="gallery-grid" id="gallery-grid"></div>
-    </section>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+    </div>
 
     <section class="section" id="security">
       <div class="section-header">
@@ -497,81 +558,84 @@
       </div>
     </section>
 
-    <section class="section" id="comparison">
-      <div class="section-header">
-        <h2>Market Comparison (Pugh Matrix)</h2>
-        <p>Benchmarked for Kachha payment workflows against Mobile/Cloud Khata Apps as the baseline (+1 = Better, 0 = Baseline, -1 = Worse).</p>
-      </div>
+    <div class="section-tinted">
+      <section class="section" id="comparison">
+        <div class="section-header">
+          <h2>Market Comparison (Pugh Matrix)</h2>
+          <p>Benchmarked for Kachha payment workflows against Mobile/Cloud Khata Apps as the baseline (+1 = Better, 0 = Baseline, -1 = Worse).</p>
+        </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Evaluation Criterion</th>
-              <th>Cloud / Mobile Khata Apps<br><small style="font-weight:400;color:var(--muted);">(Baseline)</small></th>
-              <th class="col-hisabiq">HisabIQ Desktop<br><small style="font-weight:400;color:#bfdbfe;">(100% Local + AI)</small></th>
-              <th>Traditional Accounting &amp; GST Software<br><small style="font-weight:400;color:var(--muted);">(Pakka ERPs)</small></th>
-              <th>Manual Registers / Spreadsheets</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Data Locality &amp; Zero Cloud Exposure</td>
-              <td class="score-neu">0 (Stored on vendor cloud)</td>
-              <td class="col-hisabiq score-pos">+1 (100% Local Storage)</td>
-              <td class="score-pos">+1 (Local storage)</td>
-              <td class="score-pos">+1 (Local book/file)</td>
-            </tr>
-            <tr>
-              <td>Built-In Natural Language AI Assistant</td>
-              <td class="score-neu">0 (None / Cloud-dependent)</td>
-              <td class="col-hisabiq score-pos">+1 (Built-in On-Device AI)</td>
-              <td class="score-neg">-1 (Complex report menus)</td>
-              <td class="score-neg">-1 (Manual lookup)</td>
-            </tr>
-            <tr>
-              <td>Customer Credit Risk &amp; Behaviour Analysis</td>
-              <td class="score-neu">0 (Basic due-date alerts)</td>
-              <td class="col-hisabiq score-pos">+1 (360° Risk &amp; Trend Charts)</td>
-              <td class="score-neu">0 (Basic ageing tables)</td>
-              <td class="score-neg">-1 (Gut feel only)</td>
-            </tr>
-            <tr>
-              <td>Dedicated Kachha &amp; FIFO Payment Flow</td>
-              <td class="score-neu">0 (Simple credit/debit)</td>
-              <td class="col-hisabiq score-pos">+1 (FIFO + Reversal Audits)</td>
-              <td class="score-neg">-1 (Built for Pakka/Tax)</td>
-              <td class="score-neg">-1 (Slow &amp; error-prone)</td>
-            </tr>
-            <tr>
-              <td>100% Offline &amp; Air-Gapped Operation</td>
-              <td class="score-neu">0 (Requires internet sync)</td>
-              <td class="col-hisabiq score-pos">+1 (Works completely offline)</td>
-              <td class="score-pos">+1 (Offline capable)</td>
-              <td class="score-pos">+1 (Offline)</td>
-            </tr>
-            <tr>
-              <td>Zero Recurring Cloud Subscription</td>
-              <td class="score-neu">0 (Paid cloud tiers)</td>
-              <td class="col-hisabiq score-pos">+1 (Local ownership)</td>
-              <td class="score-neg">-1 (Annual renewal fees)</td>
-              <td class="score-pos">+1 (Free)</td>
-            </tr>
-            <tr class="total-row">
-              <td>Net Pugh Score</td>
-              <td>0</td>
-              <td class="col-hisabiq" style="color:#34d399;">+6 (Best Fit)</td>
-              <td>-1</td>
-              <td>-1</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Criterion</th>
+                <th>Cloud / Mobile Khata Apps<br><small style="font-weight:400;color:var(--muted);">(Baseline)</small></th>
+                <th class="col-hisabiq">HisabIQ Desktop<br><small style="font-weight:400;color:#1d63b8;">(100% Local + AI)</small></th>
+                <th>Traditional Accounting &amp; GST Software<br><small style="font-weight:400;color:var(--muted);">(Pakka ERPs)</small></th>
+                <th>Manual Registers / Spreadsheets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Data Locality &amp; Zero Cloud Exposure</td>
+                <td class="score-neu">0 (Stored on vendor cloud)</td>
+                <td class="col-hisabiq score-pos">+1 (100% Local Storage)</td>
+                <td class="score-pos">+1 (Local storage)</td>
+                <td class="score-pos">+1 (Local book/file)</td>
+              </tr>
+              <tr>
+                <td>Built-In Natural Language AI Assistant</td>
+                <td class="score-neu">0 (None / Cloud-dependent)</td>
+                <td class="col-hisabiq score-pos">+1 (Built-in On-Device AI)</td>
+                <td class="score-neg">-1 (Complex report menus)</td>
+                <td class="score-neg">-1 (Manual lookup)</td>
+              </tr>
+              <tr>
+                <td>Customer Credit Risk &amp; Behaviour Analysis</td>
+                <td class="score-neu">0 (Basic due-date alerts)</td>
+                <td class="col-hisabiq score-pos">+1 (360° Risk &amp; Trend Charts)</td>
+                <td class="score-neu">0 (Basic ageing tables)</td>
+                <td class="score-neg">-1 (Gut feel only)</td>
+              </tr>
+              <tr>
+                <td>Dedicated Kachha &amp; FIFO Payment Flow</td>
+                <td class="score-neu">0 (Simple credit/debit)</td>
+                <td class="col-hisabiq score-pos">+1 (FIFO + Reversal Audits)</td>
+                <td class="score-neg">-1 (Built for Pakka/Tax)</td>
+                <td class="score-neg">-1 (Slow &amp; error-prone)</td>
+              </tr>
+              <tr>
+                <td>100% Offline &amp; Air-Gapped Operation</td>
+                <td class="score-neu">0 (Requires internet sync)</td>
+                <td class="col-hisabiq score-pos">+1 (Works completely offline)</td>
+                <td class="score-pos">+1 (Offline capable)</td>
+                <td class="score-pos">+1 (Offline)</td>
+              </tr>
+              <tr>
+                <td>Zero Recurring Cloud Subscription</td>
+                <td class="score-neu">0 (Paid cloud tiers)</td>
+                <td class="col-hisabiq score-pos">+1 (Local ownership)</td>
+                <td class="score-neg">-1 (Annual renewal fees)</td>
+                <td class="score-pos">+1 (Free)</td>
+              </tr>
+              <tr class="total-row">
+                <td>Net Pugh Score</td>
+                <td>0</td>
+                <td class="col-hisabiq" style="color:#15803d;">+6 (Best Fit)</td>
+                <td>-1</td>
+                <td>-1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
-    &copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.
+    <img src="assets/logo.png" alt="HisabIQ Icon" class="footer-logo" />
+    <span>&copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.</span>
   </footer>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
@@ -585,7 +649,6 @@
     const GITHUB_USER = "dhyanpasi";
     const PUBLIC_RELEASE_REPO = "hisabiq-releases";
 
-    // Matched 1-to-1 with your exact filenames inside ./assets/
     const SCREENSHOTS = [
       {
         file: "assets/Landing_Page.png",
@@ -741,14 +804,14 @@
                   <td><strong>${r.tag_name}</strong></td>
                   <td>${a.name}</td>
                   <td>${(a.size / (1024 * 1024)).toFixed(1)} MB</td>
-                  <td style="color:#34d399;font-weight:700;">${a.download_count}</td>
+                  <td style="color:#15803d;font-weight:700;">${a.download_count}</td>
                 </tr>`;
             });
           });
           tbody.innerHTML += `
             <tr class="total-row">
               <td colspan="3">Total Downloads Across All Releases</td>
-              <td style="color:#60a5fa;">${total}</td>
+              <td style="color:#1d63b8;">${total}</td>
             </tr>`;
         }
       } catch (e) {
