@@ -439,33 +439,16 @@
       padding: 2.25rem 2rem;
       color: var(--muted);
       font-size: 0.92rem;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .footer-brand {
-      display: flex;
+      justify-content: center;
       align-items: center;
       gap: 0.75rem;
+      text-align: center;
     }
     .footer-logo {
       width: 40px;
       height: 40px;
       object-fit: contain;
-    }
-    .footer-contact a {
-      color: #15803d;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .footer-contact a:hover {
-      text-decoration: underline;
     }
 
     @media (max-width: 900px) {
@@ -473,7 +456,6 @@
       h1 { font-size: 2.15rem; }
       nav a { margin-left: 1rem; font-size: 0.85rem; }
       .brand-logo { width: 54px; height: 54px; }
-      .footer-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -707,7 +689,7 @@
       <div class="support-box">
         <div>
           <h3>Need Setup Help, License Activation, or a Quick Walkthrough?</h3>
-          <p>Reach out directly on WhatsApp for onboarding assistance or license keys: <strong>+91 98800 35330</strong></p>
+          <p>Reach out directly on WhatsApp for onboarding assistance or license keys.</p>
         </div>
         <a id="whatsapp-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener">
           💬 WhatsApp: +91 98800 35330
@@ -717,15 +699,8 @@
   </main>
 
   <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo.png" alt="HisabIQ Icon" class="footer-logo" />
-        <span>&copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.</span>
-      </div>
-      <div class="footer-contact">
-        WhatsApp Support: <a id="footer-wa-link" href="#" target="_blank" rel="noopener">+91 98800 35330</a>
-      </div>
-    </div>
+    <img src="assets/logo.png" alt="HisabIQ Icon" class="footer-logo" />
+    <span>&copy; <span id="year"></span> HisabIQ — 100% Local Kachha Ledger, Credit Risk &amp; On-Device AI.</span>
   </footer>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
@@ -863,12 +838,10 @@
     renderGallery();
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Wire WhatsApp click-to-chat URLs safely
+    // Wire WhatsApp click-to-chat URL safely
     const waHost = ["https:", "", "wa.me"].join("/");
     const waMsg = encodeURIComponent("Hi, I am interested in HisabIQ for Kachha payment management.");
-    const waUrl = `${waHost}/${WHATSAPP_NUMBER}?text=${waMsg}`;
-    document.getElementById("whatsapp-btn").href = waUrl;
-    document.getElementById("footer-wa-link").href = waUrl;
+    document.getElementById("whatsapp-btn").href = `${waHost}/${WHATSAPP_NUMBER}?text=${waMsg}`;
 
     async function initGitHubReleases() {
       const btn = document.getElementById("download-btn");
