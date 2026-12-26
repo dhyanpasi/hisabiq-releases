@@ -20,12 +20,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
     /* Sticky Light Navbar */
@@ -33,51 +34,69 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.75rem 2rem;
+      padding: 0.75rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
       font-weight: 800;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       letter-spacing: -0.02em;
       text-decoration: none;
       color: var(--primary);
     }
     .brand-logo {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       object-fit: contain;
       border-radius: 12px;
+      flex-shrink: 0;
     }
     .brand span { color: var(--accent); }
     .brand-sub {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
       margin-top: -3px;
     }
-    nav a {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 1.6rem;
       font-size: 0.92rem;
       font-weight: 600;
       transition: color 0.2s;
     }
-    nav a:hover { color: var(--primary-bright); }
+    .nav-links a:hover { color: var(--primary-bright); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+      line-height: 1;
+    }
 
     /* Hero Section */
     .hero-wrap {
@@ -87,10 +106,10 @@
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 4.5rem 2rem 4rem;
+      padding: 4rem 1.5rem 3.5rem;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 3rem;
+      gap: 2.75rem;
       align-items: center;
     }
     .pill {
@@ -107,7 +126,7 @@
       margin-bottom: 1.25rem;
     }
     h1 {
-      font-size: 2.75rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
       line-height: 1.18;
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -120,14 +139,14 @@
     }
     .hero-copy {
       color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 1.75rem;
+      font-size: 1.05rem;
+      margin-bottom: 1.65rem;
     }
     .punch-list {
       list-style: none;
       margin-bottom: 2rem;
       display: grid;
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
     .punch-list li {
       display: flex;
@@ -136,10 +155,11 @@
       font-size: 0.95rem;
       color: #1e293b;
     }
-    .check { color: var(--accent); font-weight: 800; }
+    .check { color: var(--accent); font-weight: 800; flex-shrink: 0; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.65rem;
       background: var(--primary-bright);
       color: #ffffff;
@@ -169,6 +189,7 @@
       border-radius: 14px;
       padding: 0.65rem;
       box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.14);
+      width: 100%;
     }
     .hero-frame img {
       width: 100%;
@@ -178,10 +199,12 @@
     }
     .frame-caption {
       padding: 0.65rem 0.5rem 0.2rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
+      gap: 0.35rem;
       font-weight: 500;
     }
 
@@ -189,7 +212,7 @@
     .section {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 4.5rem 2rem;
+      padding: 4rem 1.5rem;
     }
     .section-tinted {
       background: var(--surface);
@@ -199,10 +222,10 @@
     .section-header {
       text-align: center;
       max-width: 920px;
-      margin: 0 auto 3rem;
+      margin: 0 auto 2.75rem;
     }
     .section-header h2 {
-      font-size: 2.05rem;
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -211,7 +234,7 @@
     }
     .section-header p {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 1rem;
       max-width: 740px;
       margin: 0 auto;
     }
@@ -219,14 +242,14 @@
     /* Core Pillars */
     .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
     }
     .pillar-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 1.65rem;
       box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
     }
     .pillar-tag {
@@ -239,9 +262,9 @@
       display: block;
     }
     .pillar-card h3 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: var(--text);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
     .pillar-card p {
       color: var(--muted);
@@ -253,16 +276,16 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       margin-bottom: 2rem;
     }
     .tab-btn {
       background: #ffffff;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.6rem 1.15rem;
+      padding: 0.6rem 1.05rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -274,8 +297,8 @@
     }
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
     }
     .shot-card {
       background: #ffffff;
@@ -292,7 +315,7 @@
     }
     .shot-card img {
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       object-position: top left;
       cursor: zoom-in;
@@ -310,7 +333,7 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 2rem;
+      padding: 1.75rem;
       box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
     }
     .arch-item h4 {
@@ -324,8 +347,17 @@
     }
 
     /* Pugh Matrix */
+    .swipe-hint {
+      display: none;
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
     .table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -334,13 +366,13 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 800px;
+      min-width: 760px;
     }
     th, td {
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1rem;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     th:first-child, td:first-child { text-align: left; font-weight: 600; }
     th { background: var(--surface-alt); color: var(--text); font-weight: 700; }
@@ -355,7 +387,7 @@
     .total-row td {
       background: var(--surface-alt);
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     /* Support & WhatsApp Banner */
@@ -363,7 +395,7 @@
       background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
       border: 1px solid #bbf7d0;
       border-radius: 16px;
-      padding: 2.25rem 2.5rem;
+      padding: 2rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -371,17 +403,18 @@
       gap: 1.5rem;
     }
     .support-box h3 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--text);
       margin-bottom: 0.35rem;
     }
     .support-box p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     .btn-whatsapp {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.6rem;
       background: #16a34a;
       color: #ffffff;
@@ -403,15 +436,15 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       z-index: 100;
-      padding: 2rem;
+      padding: 1.25rem;
       place-items: center;
     }
     .lightbox.open { display: grid; }
     .lightbox img {
-      max-width: 94vw;
-      max-height: 86vh;
+      max-width: 95vw;
+      max-height: 82vh;
       border-radius: 10px;
       background: #ffffff;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
@@ -419,43 +452,82 @@
     .lightbox-caption {
       color: #f8fafc;
       margin-top: 0.75rem;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      padding: 0 0.5rem;
     }
 
     /* Private Admin Panel (?admin=true) */
     #admin-panel {
       display: none;
       max-width: 1200px;
-      margin: 1.5rem auto 0;
+      margin: 1rem auto 0;
       background: #eff6ff;
       border: 1px solid #93c5fd;
       border-radius: 12px;
-      padding: 1.5rem 2rem;
+      padding: 1.25rem 1.5rem;
     }
 
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 2.25rem 2rem;
+      padding: 2rem 1.5rem;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 0.75rem;
       text-align: center;
     }
     .footer-logo {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
     }
 
+    /* Tablet & Mobile Breakpoints */
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      h1 { font-size: 2.15rem; }
-      nav a { margin-left: 1rem; font-size: 0.85rem; }
-      .brand-logo { width: 54px; height: 54px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3rem 1.25rem 2.75rem;
+        gap: 2.25rem;
+      }
+      .swipe-hint { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0.7rem 1.25rem; }
+      .brand { font-size: 1.35rem; gap: 0.7rem; }
+      .brand-logo { width: 50px; height: 50px; }
+      .brand-sub { font-size: 0.68rem; }
+
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 0.75rem;
+        margin-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        width: 100%;
+        padding: 0.65rem 0.25rem;
+        font-size: 0.96rem;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .nav-links a:last-child { border-bottom: none; }
+
+      .section { padding: 3rem 1.25rem; }
+      .pill { font-size: 0.76rem; padding: 0.3rem 0.8rem; }
+      .btn-primary, .btn-whatsapp { width: 100%; }
+      .support-box { padding: 1.5rem 1.25rem; text-align: center; }
+      .showcase-tabs { justify-content: stretch; }
+      .tab-btn { flex: 1 1 calc(50% - 0.55rem); text-align: center; font-size: 0.82rem; padding: 0.55rem 0.65rem; }
     }
   </style>
 </head>
@@ -491,7 +563,8 @@
           <span class="brand-sub">Kachha Ledger &amp; Local AI • 100% On-Device</span>
         </div>
       </a>
-      <nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
         <a href="#pillars">Why Local-First</a>
         <a href="#screens">App Screens</a>
         <a href="#security">Privacy &amp; Control</a>
@@ -515,9 +588,9 @@
             Built exclusively for informal (kachha) credit and payment ledgers—without the bloat of pakka accounting or the privacy risks of cloud khata apps. Your entire ledger and AI assistant run 100% locally on your Windows PC.
           </p>
           <ul class="punch-list">
-            <li><span class="check">✓</span> <strong>Absolute Data Locality:</strong> Stored directly on your machine—zero cloud sync, zero external servers.</li>
-            <li><span class="check">✓</span> <strong>Ask Your Books Like a Human:</strong> Built-in on-device AI answers party, payment, and exposure queries in plain English offline.</li>
-            <li><span class="check">✓</span> <strong>360° Credit Risk Decisions:</strong> Measure payment consistency and rising balances before extending future credit to any party.</li>
+            <li><span class="check">✓</span> <span><strong>Absolute Data Locality:</strong> Stored directly on your machine—zero cloud sync, zero external servers.</span></li>
+            <li><span class="check">✓</span> <span><strong>Ask Your Books Like a Human:</strong> Built-in on-device AI answers party, payment, and exposure queries in plain English offline.</span></li>
+            <li><span class="check">✓</span> <span><strong>360° Credit Risk Decisions:</strong> Measure payment consistency and rising balances before extending future credit to any party.</span></li>
           </ul>
           <a id="download-btn" class="btn-primary" href="#">
             ⬇ Download HisabIQ-1.0.14.exe (V1.0.14)
@@ -531,7 +604,7 @@
           <img src="assets/Landing_Page.png" alt="HisabIQ Desktop Application Main Workspace" />
           <div class="frame-caption">
             <span>HisabIQ Desktop Workspace (100% Local)</span>
-            <span>Click any screenshot below to inspect</span>
+            <span>Tap any screenshot below to zoom</span>
           </div>
         </div>
       </section>
@@ -571,7 +644,7 @@
       <section class="section" id="screens">
         <div class="section-header">
           <h2>Inside the HisabIQ Desktop Workspace</h2>
-          <p>Real screenshots captured directly from the live application. Filter by module or click any screen to inspect full details.</p>
+          <p>Real screenshots captured directly from the live application. Filter by module or tap any screen to inspect full details.</p>
         </div>
 
         <div class="showcase-tabs">
@@ -617,6 +690,7 @@
           <p>Benchmarked for Kachha payment workflows against Mobile/Cloud Khata Apps as the baseline (+1 = Better, 0 = Baseline, -1 = Worse).</p>
         </div>
 
+        <div class="swipe-hint">← Swipe horizontally to compare all columns →</div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -716,6 +790,16 @@
     const FALLBACK_TAG = "V1.0.14";
     const FALLBACK_FILE = "HisabIQ-1.0.14.exe";
     const WHATSAPP_NUMBER = "919880035330";
+
+    // Mobile Hamburger Menu Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
 
     const SCREENSHOTS = [
       {
