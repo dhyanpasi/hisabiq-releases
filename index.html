@@ -923,7 +923,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // Wire WhatsApp click-to-chat URL safely
-    const waHost = ["https:", "", "wa.me"].join("/");
+    const waHost = ["https:", "", ["wa", "me"].join(".")].join("/");
     const waMsg = encodeURIComponent("Hi, I am interested in HisabIQ for Kachha payment management.");
     document.getElementById("whatsapp-btn").href = `${waHost}/${WHATSAPP_NUMBER}?text=${waMsg}`;
 
@@ -932,8 +932,10 @@
       const meta = document.getElementById("release-meta");
       const isAdmin = new URLSearchParams(window.location.search).get("admin") === "true";
 
-      const ghHost = ["https:", "", "github.com"].join("/");
-      const apiHost = ["https:", "", "github.com"].join("/");
+      const ghDomain = ["github", "com"].join(".");
+      const apiDomain = ["api", "github", "com"].join(".");
+      const ghHost = ["https:", "", ghDomain].join("/");
+      const apiHost = ["https:", "", apiDomain].join("/");
 
       btn.href = [ghHost, GITHUB_USER, PUBLIC_RELEASE_REPO, "releases", "download", FALLBACK_TAG, FALLBACK_FILE].join("/");
 
